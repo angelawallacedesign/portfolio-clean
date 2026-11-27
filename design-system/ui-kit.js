@@ -16,6 +16,19 @@ const previews = {
   icon: '<span class="icon" data-icon="arrow" aria-label="Arrow"></span>',
   control: '<a class="control control--fixed is-bottom-right" href="#top" aria-label="Back to top"><span class="icon" data-icon="arrow" aria-hidden="true"></span></a>',
   theme: '<div class="theme-switcher" aria-label="Color theme"><button class="theme-switcher__button is-active" type="button" aria-pressed="true">AWD</button><button class="theme-switcher__button" type="button" aria-pressed="false">Dark</button><button class="theme-switcher__button" type="button" aria-pressed="false">Night</button></div>',
+  breadcrumb: '<nav class="work-breadcrumb" aria-label="Breadcrumb"><a href="../work/">Work</a><a href="../work/interface-design/">Interface Design</a><span aria-current="page">Norwegian iConcierge</span></nav>',
+  filter: '<div class="work-filter-list" role="group" aria-label="Work category"><button class="work-nav-control is-active" type="button" aria-pressed="true">All</button><button class="work-nav-control" type="button" aria-pressed="false">Case Studies</button><button class="work-nav-control" type="button" aria-pressed="false">Interface Design</button></div>',
+  gallery: '<div class="work-gallery-grid work-gallery-grid--screens"><figure><a class="work-lightbox-trigger" href="../assets/work/2019/interface-design/norwegian/1.jpg" data-lightbox aria-label="Expand iPhone"><img src="../assets/work/2019/interface-design/norwegian/1.jpg" alt="Norwegian iConcierge dashboard on iPhone"></a><figcaption>iPhone</figcaption></figure></div>',
+  'work-card': '<div class="work-card-grid"><article class="work-card"><a href="../work/visual-design/flamingo-gardens.html"><img src="../assets/work/2019/branding/flamingo-gardens/flamingo-gardens-category.webp" alt="View Flamingo Gardens style guide project"><h2 class="section-heading small"><span class="heading-main">Flamingo Gardens</span></h2></a></article></div>',
+  'project-heading': '<header class="work-heading project-hero"><h1 class="section-heading"><span class="heading-main">Norwegian</span> <span class="heading-accent">app</span></h1><div class="project-hero__copy"><p>Following brand guidelines, I designed skins for an app.</p></div></header>',
+  'case-callout': '<blockquote class="pattern-callout--hero">Research identified friction in locating balances and payment actions. I used those findings to prioritize billing information within a reusable dashboard component.</blockquote>',
+  'case-list': '<div class="list list-bulleted"><h3 class="list__title">Design Judgement</h3><ul class="list__items"><li>Maintain consistency with the existing design system and component library</li><li>Improve user journey scannability of balances, payment status, and actions</li></ul></div>',
+  'case-result': '<blockquote class="component-blockquote result"><span class="result-label">Solution</span><p>Introducing a payment dashboard component allowed members to immediately see their current balance and access the payment center, improving payment conversions and user satisfaction by 30%.</p></blockquote>',
+  'case-summary': '<aside class="component-summary"><h3>Project Summary</h3><dl><dt>Company:</dt><dd>Florida Blue</dd><dt>Role:</dt><dd>Visual Designer</dd><dt>Platform:</dt><dd>Web + Mobile</dd></dl><div class="summary-media"></div></aside>',
+  pagination: '<div class="progress-pagination" role="group" aria-label="Choose intro slide"><button type="button" class="is-active" aria-label="Show slide 1: High-fidelity prototypes" aria-current="true">01</button><button type="button" aria-label="Show slide 2: High-fidelity prototypes">02</button><button type="button" aria-label="Show slide 3: Digital hospitality">03</button></div>',
+  'case-nav': '<nav class="global-nav" aria-label="Case study sections"><ul class="global-nav__list"><li><a href="../includes/case-studies/fb-payments-experience.html#context"><span class="nav-step">1</span><span class="nav-text">CONTEXT</span></a></li><li><a href="../includes/case-studies/fb-payments-experience.html#reflection"><span class="nav-step">2</span><span class="nav-text">REFLECTION</span></a></li></ul></nav>',
+  'back-link': '<div class="back-link"><a class="back" href="../work/"><span class="icon rotate-360" data-icon="chevron" aria-hidden="true"></span><span>Back to Work</span></a></div>',
+  'contact-field': '<div class="contact-dialog kit-contact-field"><label for="kit-contact-email">Email</label><input id="kit-contact-email" type="email" autocomplete="email" maxlength="254" required><p class="contact-dialog__error" role="alert"></p></div>',
 };
 
 function element(tag, className, text) {
@@ -52,7 +65,7 @@ function render() {
 
     const example = element("td");
     if (item.preview === "pattern") {
-      example.append(element("p", "kit-pattern-note", "Full-page composition"), link("View on index page ↗", item.live));
+      example.append(element("p", "kit-pattern-note", "Production composition"), link("View on production page ↗", item.live));
     } else {
       const stage = element("div", `kit-preview kit-preview--${item.preview}`);
       stage.innerHTML = previews[item.preview];
@@ -61,6 +74,7 @@ function render() {
     const source = element("p", "kit-source");
     source.append(element("code", "", item.selector), document.createTextNode(` · ${item.source}`));
     example.append(source);
+    if (item.dependencies) example.append(element("p", "kit-source", `Dependencies: ${item.dependencies}`));
     if (item.preview === "theme") example.append(element("p", "kit-source", "Currently hidden on the portfolio site."));
 
     const variants = element("td", "kit-variants", item.variants);
@@ -77,6 +91,15 @@ function render() {
 
 search.addEventListener("input", render);
 kind.addEventListener("change", render);
+rows.addEventListener("click", (event) => {
+  const control = event.target.closest(".kit-preview--filter .work-nav-control");
+  if (!control) return;
+  for (const button of control.parentElement.querySelectorAll(".work-nav-control")) {
+    const active = button === control;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+});
 render();
 if (location.hash) {
   requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());

@@ -76,6 +76,15 @@
 .kit-preview--card .card { padding: 0; }
 .kit-preview--card .card h3 { margin-top: 0; }
 .kit-preview--control .control--fixed { position: static; }
+.kit-preview--gallery .work-gallery-grid { width: min(100%, 220px); grid-template-columns: minmax(0, 1fr); }
+.kit-preview--gallery img { display: block; width: 100%; max-height: 210px; object-fit: contain; }
+.kit-preview--work-card .work-card-grid { width: min(100%, 260px); grid-template-columns: minmax(0, 1fr); }
+.kit-preview--project-heading .work-heading h1 { font-size: clamp(28px, 3vw, 48px); }
+.kit-preview--case-callout, .kit-preview--case-list, .kit-preview--case-result, .kit-preview--case-summary { display: block; }
+.kit-preview--case-summary .component-summary { width: 100%; }
+.kit-preview--pagination .progress-pagination { width: 100%; max-width: 360px; }
+.kit-preview--contact-field .contact-dialog { display: grid; position: static; width: 100%; max-width: none; margin: 0; border: 0; padding: 0; }
+.kit-preview--filter .work-filter-list { display: flex; flex-wrap: wrap; }
 .ui-kit-page .kit-preview--theme .theme-switcher { display: inline-flex; position: static; }
 .kit-source { margin: 10px 0 0; color: #666; font-size: 12px; overflow-wrap: anywhere; }
 .kit-pattern-note { margin: 0 0 6px; font-weight: 700; }

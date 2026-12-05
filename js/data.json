@@ -329,6 +329,7 @@
   {
     "id": "driveos",
     "featured": false,
+    "hidden": true,
     "category": "prototypes",
     "projectUrl": "prototypes/driveos/html/index.html",
     "layout": "left",

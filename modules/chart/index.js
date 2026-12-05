@@ -216,7 +216,7 @@ export function createChart({ container, projects, onClose, onNavigate, projectB
       root.setAttribute("role", "dialog");
       root.setAttribute("aria-modal", "true");
       root.setAttribute("aria-label", "Project visualization chart");
-      root.innerHTML = `<div class="chart-module__frame"></div><div class="chart-module__stage"><button type="button" class="chart-module__close" aria-label="Close chart">×</button><div class="chart-module__content"><div class="chart-module__plot"></div><div class="chart-module__bottom"><p>Projects by year and complexity. Select a point for details.</p><h1>Design work timeline</h1></div></div></div><div class="chart-module__card-layer"></div>`;
+      root.innerHTML = `<div class="chart-module__frame"></div><div class="chart-module__stage"><button type="button" class="chart-module__close" aria-label="Close chart">×</button><div class="chart-module__content"><div class="chart-module__plot"></div><div class="chart-module__bottom"><p>Select a node to view project details.</p><h1>My career timeline</h1></div></div></div><div class="chart-module__card-layer"></div>`;
       host.append(root);
       scatterplot = createScatterplot({
         container: root.querySelector(".chart-module__plot"), data: currentProjects,

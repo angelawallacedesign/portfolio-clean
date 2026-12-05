@@ -474,7 +474,7 @@ body { padding:0; }
   padding: 2rem clamp(1rem, 4vw, 4rem);
   border-top: 1px solid var(--ms-divider);
 }
-.motion-study .copyright { color: var(--ms-muted); font-size: 0.7rem; text-align: center; text-transform: uppercase; }
+.motion-study .copyright { color: var(--ms-muted); font-size: 0.7rem; text-align: center; text-transform: uppercase; max-width: 100%; }
 
 @media (max-width: 900px) {
   .process-grid { grid-template-columns: repeat(2, 1fr); }

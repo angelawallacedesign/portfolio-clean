@@ -49,8 +49,9 @@ export function createIcon(name, size = 24) {
   return svg
 }
 
-export function initializeIcons() {
-  document.querySelectorAll('[data-icon]').forEach(el => {
+export function initializeIcons(root = document) {
+  root.querySelectorAll('[data-icon]').forEach(el => {
+    if (el.querySelector('svg')) return
     const name = el.dataset.icon
     const size = parseInt(el.dataset.iconSize || 24, 10)
 

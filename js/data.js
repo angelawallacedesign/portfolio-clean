@@ -2,6 +2,7 @@ console.log("data.js loaded");
 
 import { openCaseStudy } from "./modal.js";
 import { renderWorkFeature } from "./components.js";
+import { initializeIcons } from "../shared/js/createIcon.js";
 import { mountMotionStudioHero } from "../modules/motion-studio-hero/motion-studio-hero.js";
 
 let projectsCache = [];
@@ -53,6 +54,7 @@ Promise.all([
       })
       .join("");
 
+    initializeIcons(listRoot);
     mountMotionStudioHero(document);
     initWorkReveal();
   });

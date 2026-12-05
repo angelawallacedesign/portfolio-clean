@@ -87,7 +87,7 @@ export function renderProjectCard(data, options = {}) {
     const textLinkAction = projectUrl
       ? `
         <a class="text-link" href="${projectUrl}">
-          View Project &#8594;
+          View Project <span class="icon rotate-90" data-icon="arrow" aria-hidden="true"> </span>
         </a>
       `
       : "";
@@ -268,7 +268,7 @@ export function renderWorkFeature(data, index, modules = {}) {
               ${data.projectUrl
                 ? `
                   <a href="${data.projectUrl}" class="text-link">
-                    View Project &#8594;
+                    View Project <span class="icon rotate-90" data-icon="arrow" aria-hidden="true"> </span>
                   </a>
                 `
                 : ""

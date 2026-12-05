@@ -1,4 +1,5 @@
 import { renderProjectCard } from "./components.js";
+import { initializeIcons } from "../shared/js/createIcon.js";
 
 const listRoot = document.getElementById("project-list");
 const listPanel = document.querySelector('[data-work-panel="list"]');
@@ -188,6 +189,7 @@ fetch(new URL("./data.json", import.meta.url))
       }))
       .join("");
 
+    initializeIcons(listRoot);
     setFilter(activeFilter);
   })
   .catch((error) => {

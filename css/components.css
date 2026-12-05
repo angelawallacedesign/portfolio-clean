@@ -184,6 +184,25 @@ a.utility {
   font-family: var(--font-sans);
   padding: 0 0 0 5px;
 }
+
+.intro-link,
+.text-link:has(> .icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  vertical-align: middle;
+}
+
+.intro-link > .icon,
+.text-link > .icon {
+  --icon-size: 19px;
+  flex: none;
+}
+
+.intro-link > .icon,
+.text-link > .icon {
+  flex: none;
+}
 /*
 .text-link:focus-visible {
   outline: 2px solid currentColor;

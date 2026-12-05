@@ -155,7 +155,7 @@ PATTERNS
 }
 
 .stack-group + .stack-group {
-  margin-left: 0.5ch; /* real word space */
+  margin-left: 0;
 }
 
 .accent-stack {
@@ -171,6 +171,10 @@ PATTERNS
   letter-spacing: var(--ls-script);
   margin-right: 15px;
   z-index: 2;
+}
+
+.intro-title .accent-stack {
+  line-height: 0.7;
 }
 
 /* =========================

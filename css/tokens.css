@@ -7,7 +7,7 @@
   
   /* Font families */
   --font-sans: Inter, system-ui, sans-serif;
-  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-serif: "DM Serif Display";
   --font-serif-text: "DM Serif Text", serif; /* Scope: font-weight: regular(400); font-style: normal, italic; (Added by AW 030226 @2:40pm) */
 
   /* ===== TYPE SCALE ===== */

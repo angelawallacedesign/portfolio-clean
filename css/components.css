@@ -2228,4 +2228,13 @@ body.fade-out {
   .lightbox.is-zoomed img {
     transform: none;
   }
+
+  .project-card-body .heading-accent {
+    font-size: 1.85rem;
+  }
+
+  .project-card-body .primary-btn.small {
+        width: 100%;
+    font-size: 1.125rem;
+  }
 }

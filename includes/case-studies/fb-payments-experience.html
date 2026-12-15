@@ -16,8 +16,9 @@
     <link rel="stylesheet" href="../../../shared/css/utilities.css" />
     <link rel="stylesheet" href="../../../shared/css/motion.css?v=smooth-scroll-3" />
     <link rel="stylesheet" href="../../css/tokens.css" />
-    <link rel="stylesheet" href="../../css/case-study-layout.css?v=responsive-overflow" />
     <link rel="stylesheet" href="../../css/components.css?v=responsive-fix-2" />
+    <link rel="stylesheet" href="../../css/case-study-layout.css?v=approved-layout" />
+    <link rel="stylesheet" href="../../projects/designing-with-ai/image-zoom-lightbox/image-zoom-lightbox.css?v=responsive-fix" />
 </head>
 <body id="top" class="case-study-page">
 
@@ -56,33 +57,7 @@
             </a>
         </div>
         <nav class="global-nav" aria-label="Primary">
-          <ul class="global-nav__list" id="navList">
-            <li>
-              <a href="#overview">
-                <span class="nav-step">1</span>
-                <span class="nav-text">CONTEXT</span>
-              </a>
-            </li>
-            <li>
-              <a href="#context">
-                <span class="nav-step">2</span>
-                <span class="nav-text">PROBLEM</span>
-              </a>
-            </li>
-            <li>
-              <a href="#pattern">
-                <span class="nav-step">3</span>
-                <span class="nav-text">PATTERN</span>
-              </a>
-            </li>
-            <li>
-              <a href="#reflection">
-                <span class="nav-step">4</span>
-                <span class="nav-text">REFLECTION</span>
-              </a>
-            </li>
-            
-          </ul>
+          <ul class="global-nav__list" id="navList"><li><a href="#overview"><span class="nav-step">1</span><span class="nav-text">CONTEXT</span></a></li><li><a href="#problem"><span class="nav-step">2</span><span class="nav-text">PROBLEM</span></a></li><li><a href="#pattern"><span class="nav-step">3</span><span class="nav-text">PATTERN</span></a></li><li><a href="#reflection"><span class="nav-step">4</span><span class="nav-text">REFLECTION</span></a></li></ul>
         </nav>
         
       </div>
@@ -92,233 +67,176 @@
     <div id="modal-root" class="modal-overlay"></div>
     
     <main id="main" class="page-main">
-<article class="layer-3 case-study">
-    <!-- Parent Blocks = Top-level content containers -->
-
-    <!-- Parent Block 1 of 3 -->
-    <header>
-        <img src="../../assets/work/fb/payments/payments-hero.png" alt="Florida Blue Hero Image">
-        <div>
-            <h1 class="section-heading">
-                <span class="heading-main">Payments</span>
-                <span class="heading-accent">experience</span>
-            </h1>
-            <p class="cs-eyebrow">Case Study</p>
-        </div>
-    </header>
-    
-    <!-- Parent Block 2 of 3 -->
-    <main class="case-body">
-        <blockquote class="pattern-callout--hero">
-            Research identified friction in locating balances and payment actions. I used those findings to prioritize billing information within a reusable dashboard component.
-                    </blockquote>
-        <!-- Section 1 (5/4 2-Column Split) -->
-        <section id="overview" class="case-section case-overview">
-            <div class="overview-content">
-
-                <header class="section-header">
-                <h2>CONTEXT</h2>
-                </header>
-
-                <p>
-                Florida Blue members manage their insurance coverage through the digital member portal, where billing and payments are critical tasks. As a visual designer, I collaborated on a large UX team with developers, product, researchers, accessibility, compliance, interaction, and visual designers to refine the presentation of payment information within an enterprise design system.
-                </p>
-
-                <ul class="list list--check">
-                <li>Dashboard component design highlights current payment status and billing actions</li>
-                <li>Priority visual hierarchy improves payment completion rates</li>
-                <li>Strong UI consistency increases user trust to complete time-sensitive tasks</li>
-                <li>Research synthesis applied to design increased completion rates over the previous year</li>
-                </ul>
-
-            </div>
-
-            <aside class="component-summary">
-
-                <h3>Project Summary</h3>
-
-                <dl>
-
-                <dt>Company:</dt>
-                <dd>Florida Blue</dd>
-
-                <dt>Role:</dt>
-                <dd>Visual Designer</dd>
-
-                <dt>Platform:</dt>
-                <dd>Web + Mobile</dd>
-
-                <dt>Team:</dt>
-                <dd>Digital Transformation</dd>
-
-                <dt>Focus:</dt>
-                <dd>Payments Experience</dd>
-
-                <dt>Impact:</dt>
-                <dd><b>30% ↑</b> user satisfaction</dd>
-
-                </dl>
-
-                <div class="summary-media"></div>
-
-            </aside>
-
-        </section>
-        
-        <!-- Section 2 (Header + Image + Copy Layout) -->
-        <section id="context" class="case-section">
-            
-                <div class="pattern-intro thumb">
-                    <header class="section-header">
-                        <h2>Problem</h2>
-                    </header>
-                    <div class="intro-layout">
-                        <div class="intro-thumb">
-                            <img src="../../assets/work/fb/payments/fb-prev-dash-payment.png" alt="Previous payments experience dashboard">
-                            <span class="caption">Above: Original payment dashboard component</span>
-                        </div>
-                        <p>
-                            The payments experience plays a critical role in member retention and satisfaction. However, existing payment workflows made it challenging for users to locate billing information quickly and complete transactions efficiently. Members often needed clearer visual feedback around payment status, upcoming balances, and renewal actions, which created opportunities to refine the interface and reduce friction throughout the payment journey.
-                        </p>
+        <article class="layer-3 case-study-layout case-study--updated case-study--payments">
+            <header class="cs-hero">
+                <div class="cs-hero__panel"><img class="cs-hero__image"
+                        src="../../assets/work/fb/payments/payments-hero.png" alt="Florida Blue Payments project artwork">
+                    <div class="cs-hero__title">
+                        <h1 class="section-heading"><span class="heading-main">Payments</span><span
+                                class="heading-accent">experience</span></h1>
+                        <p class="cs-eyebrow">Case Study</p>
                     </div>
                 </div>
-                
-                <div class="list list-bulleted">
-                    <h3 class="list__title">Design Judgement</h3>
-                    <ul class="list__items">
-                        <li>Maintain consistency with the existing design system and component library</li>
-                        <li>Surface critical billing information in stategic payment management locations</li>
-                        <li>Improve user journey scannability of balances, payment status, and actions</li>
-                        <li>Ensure designs aligned with accessibility, state, and engineering constraints</li>
+                <div class="cs-intro">
+                    <p class="cs-tagline">Translating research insights into component design to reduce payment friction.
+                    </p>
+                    <ul class="cs-tags" aria-label="Project skills">
+                        <li>Research synthesis</li>
+                        <li>High-fidelity mockups</li>
+                        <li>Design systems</li>
+                        <li>Responsive design</li>
                     </ul>
+                    <dl class="cs-metadata">
+                        <div class="">
+                            <dt>Company</dt>
+                            <dd>Florida Blue</dd>
+                        </div>
+                        <div class="">
+                            <dt>Period</dt>
+                            <dd>2023</dd>
+                        </div>
+                        <div class="cs-metadata__role">
+                            <dt>Role</dt>
+                            <dd>Visual Designer</dd>
+                        </div>
+                        <div class="">
+                            <dt>Duration</dt>
+                            <dd>9 months</dd>
+                        </div>
+                        <div class="">
+                            <dt>Platform</dt>
+                            <dd>Web + Native</dd>
+                        </div>
+                        <div class="cs-metadata__team">
+                            <dt>Team</dt>
+                            <dd>Product · Research · Interaction · Accessibility · Engineering</dd>
+                        </div>
+                    </dl>
                 </div>
-                
-                <blockquote class="component-blockquote result">
-                    <span class="result-label">Solution</span>
-                    <p>
-                        Introducing a payment dashboard component allowed members to immediately see their current balance and access the payment center, improving payment conversions and user satisfaction by 30%.
-                    </p>
-                </blockquote>
-                 
-            </section>
-
-            <section id="pattern" class="case-section">
-            
-            <div class="pattern-intro">
-                <header class="section-header">
-                    <h2>Pattern</h2>
-                </header>
-                <div class="intro-layout">
-                    <div class="intro-thumb">
-                        <img src="../../assets/work/allin/feature/social-wireframes_4.png" alt="wireframe exerpt from new social media feature">
-                    </div>
-                    <p>
-                        I organized current balance, payment status, and the next action into a scannable dashboard component. The pattern gave the team a shared structure for discussing visual priority, responsive behavior, and implementation within the existing enterprise design system. I reviewed the flow with cross-functional partners so the design supported both member tasks and product constraints.
-                    </p>
-                </div>
-            </div>
-            
-        </section>
-        
-        <!-- Section 3 (List w header pattern + Result blockquote) --
-        <section class="case-section">
-
-            <div class="list list-bulleted">
-                <h3 class="list__title">List Summary Statement:</h3>
-
-                <ul class="list__items">
-                    <li>Maecenas efficitur turpis non pretium bibendum.</li>
-                    <li>Phasellus non augue tempor...</li>
-                    <li>Nullam ultricies odio nec nibh eleifend...</li>
-                </ul>
-            </div>
-
-            <blockquote class="component-blockquote result">
-
-                <span class="result-label">Result</span>
-
-                <p>
-                Praesent sed neque non nunc volutpat lacinia.
-                Class aptent taciti sociosqu ad litora torquent.
-                </p>
-
-            </blockquote>
-
-        </section>-->
-        
-        <!-- Section 4 (Slideshow 1 of 2) -->
-        <section class="case-section">
-                        
-                        <figure class="component-slideshow">
-                            
-                            <div class="slide">
-                                <img src="../../assets/work/fb/payments/payments_2.png" alt="Payments screen 2">
-                            </div>
-                            <div class="slide">
-                                <img src="../../assets/work/fb/payments/payments_1.png" alt="Payments screen 1">
-                            </div>
-                            <div class="slide">
-                                <img src="../../assets/work/fb/payments/payments_3.png" alt="Payments screen 3">
-                            </div>
-                            
+            </header>
+            <div class="case-body" id="overview">
+                <figure class="cs-figure cs-figure--intro">
+                    <div class="cs-figure__media"><a href="../../assets/work/fb/payments/payments-before-redesign.png"
+                            class="u-image-lightbox-trigger" data-lightbox-image><img
+                                src="../../assets/work/fb/payments/payments-before-redesign.png"
+                                alt="Original payment dashboard before redesign"></a></div>
+                    <figcaption><em>Fig. 1</em> <strong>Before redesign.</strong> Missing payment information causes
+                        hesitation to complete payment action.</figcaption>
+                </figure>
+                <section id="problem" class="cs-section ">
+                    <h2>The Problem</h2>
+                    <p>Florida Blue relies on its digital member portal to support critical billing and payment activities,
+                        directly affecting member satisfaction and retention.</p>
+                    <p>Research identified friction in locating balances, understanding payment status, and accessing
+                        payment actions. Members needed clearer access to billing information throughout their payment
+                        journey.</p>
+                    <ul class="cs-checks">
+                        <li>Limited visibility of outstanding balances</li>
+                        <li>Unclear payment status and next steps</li>
+                        <li>Difficulty locating payment actions</li>
+                        <li>Enterprise design system constraints</li>
+                    </ul>
+                </section>
+                <section id="pattern" class="cs-section ">
+                    <h2>What I Did</h2>
+                    <div class="cs-contribution">
+                        <figure class="cs-figure cs-figure--small">
+                            <div class="cs-figure__media"><a href="../../assets/work/fb/payments/fb-prev-dash-payment.png"
+                                    class="u-image-lightbox-trigger" data-lightbox-image><img
+                                        src="../../assets/work/fb/payments/fb-prev-dash-payment.png"
+                                        alt="Original payment component"></a></div>
+                            <figcaption><em>Fig. 2</em> <strong>Original component.</strong> </figcaption>
                         </figure>
-                        
-                    </section>
-        
-        <!-- Repeatable section (add/remove .thumb to .intro-thumb to hide/show) -->
-        <section id="reflection" class="case-section">
-            
-            <div class="pattern-intro">
-                <header class="section-header">
-                    <h2>Reflection</h2>
-                </header>
-                <div class="intro-layout">
-                    <div class="intro-thumb">
-                        <img src="../../assets/work/allin/feature/social-wireframes_4.png" alt="wireframe exerpt from new social media feature">
+                        <div class="cs-contribution__copy">
+                            <p><strong>As the visual designer,</strong> I translated UX research findings into a reusable
+                                payment dashboard component that prioritized critical billing information and actions.</p>
+                            <p><strong>I collaborated with product, interaction, visual design, and engineering
+                                    teams</strong> to align visual hierarchy, component behavior, and responsive layouts
+                                with existing design system standards.</p>
+                        </div>
                     </div>
-                    <p>
-                        Designing the payments experience reinforced how critical clarity and consistency are when users manage important tasks like insurance coverage and billing. When user interfaces clearly communicate status, next steps, and confirmation states, members are able to complete transactions with greater confidence and trust in the platform.
-                    </p>
-                </div>
-            </div>
+                    <figure class="cs-figure cs-figure--annotated">
+                        <div class="cs-figure__media"><a
+                                href="../../assets/work/fb/payments/payment-component-annotate.webp"
+                                class="u-image-lightbox-trigger" data-lightbox-image><img
+                                    src="../../assets/work/fb/payments/payment-component-annotate.webp"
+                                    alt="Annotated updated payment component"></a></div>
+                        <figcaption><em>Fig. 3</em> <strong>Annotated payment component.</strong> Hierarchy highlights
+                            important actions first, followed by system status.</figcaption>
+                    </figure>
+                </section>
+                <section id="decisions" class="cs-section ">
+                    <h2>Key Decisions</h2>
+                    <div class="cs-decision-copy">
+                        <p><strong>Prioritize actionable information.</strong> Established a clear hierarchy for current
+                            balances, payment status, and primary payment actions.</p>
+                        <p><strong>Surface billing information strategically.</strong> Positioned relevant payment
+                            information at key points within the member experience to reduce navigation friction.</p>
+                        <p><strong>Maintain system consistency.</strong> Aligned component design with existing enterprise
+                            patterns, accessibility requirements, and engineering constraints.</p>
+                    </div>
+                    <aside class="cs-solution"><strong>Solution</strong>
+                        <p>Introducing a payment dashboard component allowed members to immediately see their current
+                            balance and access the payment center, improving payment conversions and user satisfaction by
+                            30%.</p>
+                    </aside>
+                </section>
+                
+                <section class="case-section">
             
-        </section>
-
-        <section class="case-section">
-
-            <div class="pattern-reflection">
-            <p>
-                “Aligning UX to both increase payment conversions and improve user satisfaction meets the goals of both sets of users. Synthesizing research into component designs aligned to metrics proves ROI.”
-            </p>
+                    <figure class="component-slideshow">
+                        
+                        <div class="slide">
+                            <img src="../../assets/work/fb/payments/payments_2.png" alt="Payments screen 2">
+                        </div>
+                        <div class="slide">
+                            <img src="../../assets/work/fb/payments/payments_1.png" alt="Payments screen 1">
+                        </div>
+                        <div class="slide">
+                            <img src="../../assets/work/fb/payments/payments_3.png" alt="Payments screen 3">
+                        </div>
+                        
+                    </figure>
+                    
+                </section>
+                <section id="outcome" class="cs-section ">
+                    <h2>Outcome</h2>
+                    <div class="cs-outcomes">
+                        <div><strong>30%</strong><b>Satisfaction</b>
+                            <p>Reported improvement in user satisfaction</p>
+                        </div>
+                        <div><strong>↑</strong><b>Completion</b>
+                            <p>Improved payment completion YOY</p>
+                        </div>
+                        <div><strong>1</strong><b>Component</b>
+                            <p>Reusable payment dashboard pattern</p>
+                        </div>
+                    </div>
+                    <div class="cs-outcome-copy" id="reflection">
+                        <p>Interactive prototypes helped cross-functional teams identify technical feasibility blockers and
+                            clarify unresolved requirements before implementation.</p>
+                        <p>The initiative remained in progress when my involvement ended; my contribution was focused on
+                            discovery and UI feasibility rather than production delivery.</p>
+                    </div>
+                </section>
             </div>
-
-        </section>
-        
-    </main>
-    
-    <!-- Parent Block 3 of 3 -->
-    <footer class="case-footer">
-        <p class="copyright">
-        &copy; 2026 Angela Wallace Design
-        </p>
-    </footer>
-    
-</article>
+            <footer class="case-footer"><a class="cs-next" href="nickelodeon-itv-design.html">
+                    <div class="cs-next__copy"><span class="cs-next__eyebrow">Next case study</span><span
+                            class="cs-next__company">Nickelodeon Resorts Punta Cana</span><strong>Maintaining design
+                            consistency across platforms through implementation and validation</strong><span
+                            class="cs-next__action">Read case study <span aria-hidden="true">→</span></span></div>
+                    <div class="cs-next__art"><img src="../../assets/work/allin/nick/nick-itv-hero.jpg" alt=""></div>
+                </a>
+                <p class="copyright">&copy; 2026 Angela Wallace Design</p>
+                <div class="theme-switcher" aria-label="Color theme"><button class="theme-switcher__button" type="button"
+                        data-theme-option="default" aria-pressed="true">AWD</button><button class="theme-switcher__button"
+                        type="button" data-theme-option="dark" aria-pressed="false">Dark</button><button
+                        class="theme-switcher__button" type="button" data-theme-option="night"
+                        aria-pressed="false">Night</button></div>
+            </footer>
+        </article>
 
 </main>
-
-    <!-- =========================================================
-    Lightbox Overlay
-    ========================================================= -->
-
-    <div class="lightbox" id="lightbox">
-    <div class="lightbox__inner">
-        <figure class="lightbox__content">
-        <img />
-        <figcaption></figcaption>
-        </figure>
-    </div>
-    </div>
 
     <!-- =========================================================
     LAYER 3 — CASE STUDY OVERLAY (Sibling Overlay)
@@ -353,7 +271,7 @@
         </div>
     </div>
 
-    <script src="../../js/lightbox.js?v=responsive-fix"></script>
+    <script src="../../projects/designing-with-ai/image-zoom-lightbox/image-zoom-lightbox.js?v=responsive-fix"></script>
 
 
     <!-- Load navigation logic --

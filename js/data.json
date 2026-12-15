@@ -3,6 +3,7 @@
     "id": "motion-studio",
     "featured": false,
     "category": "prototypes",
+    "hidden": true,
     "layout": "left",
     "heading": {
       "title": "Motion Studio",
@@ -31,6 +32,7 @@
   "id": "interlocking-planes",
   "featured": false,
   "category": "prototypes",
+  "hidden": true,
   "layout": "left",
   "heading": {
     "title": "Interlocking Planes",
@@ -52,6 +54,34 @@
     "notes": "A reusable interactive SVG composition featuring layered translucent surfaces, restrained pointer-driven parallax, independent component instances, theme switching, and lifecycle controls.",
     "caption": "Interactive component prototype",
     "imageUrl": "assets/intro/interlocking-planes_thumb.webp",
+    "featuredUrl": ""
+  }
+},
+{
+  "id": "designing-with-ai",
+  "featured": true,
+  "category": "case-studies",
+  "layout": "left",
+  "heading": {
+    "title": "Designing with AI",
+    "main": "Designing",
+    "accent": "with AI"
+  },
+  "year": 2026,
+  "users": 0,
+  "complexity": 5,
+  "opacity": 1,
+  "hasCaseStudy": true,
+  "htmlInclude": "projects/designing-with-ai/",
+  "meta": {
+    "type": "AI-assisted design practice",
+    "client": "Independent R&D",
+    "role": "Designer and front-end developer",
+    "impact": "A growing collection of designer-directed AI workflows that move product ideas from early sketches to refined interfaces, coded prototypes, and implementation-ready documentation.",
+    "disciplines": "AI workflows, Interface design, Design engineering",
+    "notes": "I take product ideas from concept to working solution through a designer-directed AI workflow combining product thinking, visual design, front-end prototyping, and structured implementation guidance.",
+    "caption": "Designer-directed AI workflow",
+    "imageUrl": "assets/work/awd/design-inspector/ai-assisted-inspector_hero-dark_thumb2.webp",
     "featuredUrl": ""
   }
 },
@@ -79,34 +109,6 @@
     "caption": "SVG icon construction, vector refinement, and component integration in Figma",
     "imageUrl": "assets/work/projects/creating-icons/creating-icons_thumb.png"
   }
-  },
-  {
-    "id": "designing-with-ai",
-    "featured": true,
-    "category": "case-studies",
-    "layout": "left",
-    "heading": {
-      "title": "Designing with AI",
-      "main": "Designing",
-      "accent": "with AI"
-    },
-    "year": 2026,
-    "users": 0,
-    "complexity": 5,
-    "opacity": 1,
-    "hasCaseStudy": true,
-    "htmlInclude": "projects/designing-with-ai/",
-    "meta": {
-      "type": "AI-assisted design practice",
-      "client": "Independent R&D",
-      "role": "Designer and front-end developer",
-      "impact": "A growing collection of designer-directed AI workflows that move product ideas from early sketches to refined interfaces, coded prototypes, and implementation-ready documentation.",
-      "disciplines": "AI workflows, Interface design, Design engineering",
-      "notes": "I take product ideas from concept to working solution through a designer-directed AI workflow combining product thinking, visual design, front-end prototyping, and structured implementation guidance.",
-      "caption": "Designer-directed AI workflow",
-      "imageUrl": "assets/work/awd/design-inspector/ai-assisted-inspector_hero-dark_thumb2.webp",
-      "featuredUrl": ""
-    }
   },
   {
     "id": "norwegian-iconcierge",

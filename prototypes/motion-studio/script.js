@@ -1,3 +1,4 @@
+export function initMotionStudio(root) {
 const state = {
   asset: null,
   selectedRegion: "water",
@@ -11,23 +12,23 @@ const state = {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const elements = {
-  dialog: document.querySelector("#asset-dialog"),
-  assetForm: document.querySelector("#asset-form"),
-  openAssetPicker: document.querySelector("#open-asset-picker"),
-  emptyState: document.querySelector("#empty-state"),
-  previewFrame: document.querySelector("#preview-frame"),
-  assetPreview: document.querySelector("#asset-preview"),
-  sourcePath: document.querySelector("#source-path"),
-  regionControls: document.querySelector("#region-controls"),
-  intensity: document.querySelector("#intensity"),
-  seamlessLoop: document.querySelector("#seamless-loop"),
-  preserveTransparency: document.querySelector("#preserve-transparency"),
-  primaryAction: document.querySelector("#primary-action"),
-  progressFill: document.querySelector("#progress-fill"),
-  statuses: [...document.querySelectorAll("#status-list li")],
-  assetBadge: document.querySelector("#asset-badge"),
-  processingIndicator: document.querySelector("#processing-indicator"),
-  statusAnnouncement: document.querySelector("#status-announcement"),
+  dialog: root.querySelector("#asset-dialog"),
+  assetForm: root.querySelector("#asset-form"),
+  openAssetPicker: root.querySelector("#open-asset-picker"),
+  emptyState: root.querySelector("#empty-state"),
+  previewFrame: root.querySelector("#preview-frame"),
+  assetPreview: root.querySelector("#asset-preview"),
+  sourcePath: root.querySelector("#source-path"),
+  regionControls: root.querySelector("#region-controls"),
+  intensity: root.querySelector("#intensity"),
+  seamlessLoop: root.querySelector("#seamless-loop"),
+  preserveTransparency: root.querySelector("#preserve-transparency"),
+  primaryAction: root.querySelector("#primary-action"),
+  progressFill: root.querySelector("#progress-fill"),
+  statuses: [...root.querySelectorAll("#status-list li")],
+  assetBadge: root.querySelector("#asset-badge"),
+  processingIndicator: root.querySelector("#processing-indicator"),
+  statusAnnouncement: root.querySelector("#status-announcement"),
 };
 
 const statusOrder = ["original", "processing", "review", "approved"];
@@ -203,7 +204,7 @@ elements.primaryAction.addEventListener("click", () => {
   }
 });
 
-document.querySelectorAll('input[name="region"]').forEach((input) => {
+root.querySelectorAll('input[name="region"]').forEach((input) => {
   input.addEventListener("change", (event) => {
     state.selectedRegion = event.target.value;
     render();
@@ -223,3 +224,9 @@ elements.preserveTransparency.addEventListener("change", (event) => {
 });
 
 render();
+
+}
+
+if (document.querySelector("body > main.app-shell")) {
+  initMotionStudio(document);
+}

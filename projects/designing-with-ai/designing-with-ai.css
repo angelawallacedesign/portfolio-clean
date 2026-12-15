@@ -209,7 +209,8 @@
   width: 100%;
 }
 
-.designing-ai-case-study [data-module-slot="pattern-inspector"] {
+.designing-ai-case-study [data-module-slot="motion-studio"] {
+  display: block;
   width: 100%;
 }
 

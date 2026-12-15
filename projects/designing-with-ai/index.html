@@ -25,7 +25,6 @@
     <link rel="stylesheet" href="../../css/components.css?v=responsive-fix-2" />
     <link rel="stylesheet" href="../../modules/designing-with-ai-hero/pass-7/designing-ai-hero.css">
     <link rel="stylesheet" href="./designing-with-ai.css?v=responsive-fix" />
-    <link rel="stylesheet" href="./pattern-inspector/pattern-inspector.css" />
     <link rel="stylesheet" href="./image-zoom-lightbox/image-zoom-lightbox.css?v=responsive-fix" />
 </head>
 <body id="top" class="case-study-page">
@@ -330,28 +329,18 @@
                     </div>
                     
                     <div>
-                        <h3 class="list__title">Reasoning methods include:</h3>
+                        <h3 class="list__title">What interactions the prototype displays</h3>
                         <ul class="list">
-                            <li>Establish context before asking for recommendations</li>
-                            <li>Define constraints that narrow the problem without limiting exploration</li>
-                            <li>Question recommendations and compare alternatives against established product requirements carefullycommitting design effort</li>
-                            <li>Protect design intent during iterative AI conversations</li>
-                            <li>Reduce unnecessary complexity before decisions move into design or code</li>
+                            <li>Generate Preview moves the workflow into Processing and then stops at Review.</li>
+                            <li>The generated result cannot approve itself.</li>
+                            <li>A human must evaluate the result and explicitly select Approve before the workflow reaches its final state.</li>
                         </ul>
                     </div>
                     
                     <blockquote class="component-blockquote result">
                         <span class="result-label">Goal</span>
-                        <p>Structured conversations expose tradeoffs earlier, preserve relevant context, and help me make clearer decisions without treating AI output as authority.</p>
-                    </blockquote>
-                    
-                    <!--<blockquote class="component-blockquote result">
-                        <span class="result-label">Result</span>
-                        <p>
-                            Selecting a category updates the inspector with information relevant to quickly validate the intent of the active component.
-                        </p>
-                    </blockquote>-->
-                    
+                        <p>Help teams quickly evaluate value before investing capacity and funding for new features</p>
+                    </blockquote>                    
                 </section>
                 
                 
@@ -397,34 +386,33 @@
                     
                     <div class="pattern-intro thumb">
                         <header class="section-header">
-                            <h2>Live Prototype: Pattern Inspector</h2>
+                            <h2>Live Prototype: Motion Studio</h2>
                         </header>
                         <div class="intro-layout">
                             <p>
-                                Design Inspector is an internal product concept I developed to make the reasoning behind an interface easier for designers and developers to understand. The prototype exposes selected components with curated information about tokens, classes, states, and accessibility requirements. I used AI to reason through component scoping, runtime inspection, data annotation, panel behavior, and architectural tradeoffs, while I made the final product decisions, refined the visual system, and preserved designer-curated intent through each iteration.
+                                Motion Studio is a low-fidelity code prototype of an internal product concept for extending the value of approved photography through restrained AI-assisted motion. Goal: Help teams quickly evaluate value before investing capacity and funding for new features.
                             </p>
                         </div>
                     </div>
                     
-                    <div data-module-slot="pattern-inspector"></div>
-                    
                     <div>
-                        <h3 class="list__title">Design Inspector scope</h3>
-                        <ul class="list">
-                            <li>Inspect selected components and their relationships</li>
-                            <li>Surface curated intent alongside runtime implementation details for review</li>
-                            <li>Document tokens, classes, states, accessibility requirements, and component behavior clearly</li>
-                            <li>Separate automated discovery from designer-curated product intent</li>
-                            <li>Reuse existing classes and tokens within a lightweight inspection architecture</li>
-                        </ul>
+                        <h3 class="list__title">Try it out below!</h3>
+                        <ol>
+                            <li>Select an approved source image.</li>
+                            <li>The system allows the user to select water or sky as adjustable region. (Select water)</li>
+                            <li>Select "Generate Preview".</li>
+                            <li>User will observe a subtle gradient in the water area of the image.</li>
+                            <li>Select "Approve" to complete the workflow.</li>
+                        </ol>
                     </div>
                     
-                    <blockquote class="component-blockquote result">
-                        <span class="result-label">Goal</span>
-                        <p>Design Inspector makes design intent easier to inspect, discuss, and validate across product roles without replacing the designer’s final judgment.</p>
-                    </blockquote>
+                    <p><i>Note: This is only a quick MVP, actual implementation could have enhanced functionality such as batch selection, AI-enhanced image scanning, etc. This is where human collaboration would continue iterating on the prototype until fidelity is learned, funding approved, capacity committed, and the feature added to the roadmap.</i></p>
                     
+                    <div data-module-slot="motion-studio" aria-label="Interactive Motion Studio prototype"></div>
                     
+                    <a class="cta-btn xl" href="../motion-studio/">
+                        View Motion Studio case study <span aria-hidden="true">↗</span>
+                    </a>
                     
                 </section>
                 

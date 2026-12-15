@@ -1,6 +1,6 @@
 import { initMotionStudio } from "../../prototypes/motion-studio/script.js";
 
-const mount = document.querySelector("[data-motion-studio-mount]");
+const mount = document.querySelector('[data-module-slot="motion-studio"]');
 
 if (mount) {
   const base = new URL("../../prototypes/motion-studio/", import.meta.url);

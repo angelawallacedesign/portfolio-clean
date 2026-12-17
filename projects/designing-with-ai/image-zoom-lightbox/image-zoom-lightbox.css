@@ -60,6 +60,58 @@
   margin: 0;
 }
 
+.u-image-lightbox-viewport {
+  max-width: 100%;
+}
+
+.u-image-lightbox-controls {
+  display: none;
+}
+
+.u-image-lightbox-dialog--zoomable {
+  width: min(90vw, 100rem);
+}
+
+.u-image-lightbox-dialog--zoomable .u-image-lightbox-viewport {
+  width: 100%;
+  height: min(75dvh, 850px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+
+.u-image-lightbox-dialog--zoomable .u-image-lightbox-image {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+}
+
+.u-image-lightbox-dialog--zoomable .u-image-lightbox-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.u-image-lightbox-controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid #fff;
+  border-radius: 0.25rem;
+  color: #fff;
+  background: #222;
+  cursor: pointer;
+}
+
+.u-image-lightbox-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.u-image-lightbox-controls button:focus-visible {
+  outline: 3px solid #69b7ff;
+  outline-offset: 2px;
+}
+
 .u-image-lightbox-image {
   display: block;
   width: auto;

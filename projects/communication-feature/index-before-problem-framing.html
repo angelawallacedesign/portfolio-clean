@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" class="case-study-page-root">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Architecting an offline-first guest communication, SIP VoIP, and white-label social module for cruise ships and multi-property resorts." />
+    <meta name="author" content="Angela Wallace" />
+    <meta property="og:title" content="Communication Feature Architecture | Angela Wallace Design" />
+    <meta property="og:description" content="A case study in shipboard sync architecture, state governance, component token sizing, and white-label hospitality execution." />
+    <meta property="og:image" content="../../assets/work/allin/comm/comm-hero.webp" />
+    <title>Communication Feature Architecture | Angela Wallace Design</title>
+    <link rel="icon" href="../../favicon.ico" />
+    <link rel="stylesheet" href="../../shared/css/global-tokens.css" />
+    <link rel="stylesheet" href="../../shared/css/global-components.css" />
+    <link rel="stylesheet" href="../../shared/css/utilities.css" />
+    <link rel="stylesheet" href="../../shared/css/motion.css?v=smooth-scroll-3" />
+    <link rel="stylesheet" href="../../css/tokens.css" />
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="../../css/components.css?v=pagination-pattern" />
+    <link rel="stylesheet" href="../designing-with-ai/designing-with-ai.css?v=responsive-fix" />
+    <link rel="stylesheet" href="../designing-with-ai/image-zoom-lightbox/image-zoom-lightbox.css?v=diagram-zoom" />
+    <link rel="stylesheet" href="./communication-feature.css?v=pagination-pattern" />
+</head>
+<body id="top" class="case-study-page">
+    <div class="bottom-nav__right" data-back-to-top aria-hidden="true">
+        <a href="#top" class="control control--fixed is-bottom-right">
+            <span class="icon rotate-0" data-icon="arrow" aria-hidden="true"></span>
+            <span class="sr-only">Back to top</span>
+        </a>
+    </div>
+    
+    <header class="global-header sub-nav">
+        <div class="header-inner">
+            <div class="back-link">
+                <a class="back js-page-transition" href="../../work/index.html">
+                    <span class="icon rotate-360" data-icon="chevron" aria-hidden="true"></span>
+                    <span>All Work</span>
+                </a>
+            </div>
+            <nav class="global-nav" aria-label="Case study">
+                <ul class="global-nav__list" id="navList">
+                    <li><a href="#overview" class="is-active"><span class="nav-step">1</span><span class="nav-text">OVERVIEW</span></a></li>
+                    <li><a href="#constraints"><span class="nav-step">2</span><span class="nav-text">ARCHITECTURE</span></a></li>
+                    <li><a href="#mockups"><span class="nav-step">3</span><span class="nav-text">WIREFRAMES</span></a></li>
+                    <li><a href="#delivery"><span class="nav-step">4</span><span class="nav-text">DELIVERY</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <article class="designing-ai-case-study comm-case-study">
+        <header>
+            <div class="comm-hero" role="img" aria-label="Shipboard and resort communication platform architecture overview">
+                <img src="../../assets/work/allin/comm/comm-hero.jpg" alt="Hero image of cruise ship in the middle of the ocean" fetchpriority="high" />
+            </div>
+            <div class="designing-ai-case-study__title">
+                <h1 class="section-heading">
+                    <span class="heading-main">Communication</span>
+                    <span class="heading-accent">feature</span>
+                </h1>
+                <p class="cs-eyebrow">Case Study</p>
+            </div>
+        </header>
+        
+        <main class="case-body">
+            <section id="overview" class="case-section case-overview">
+                <div class="overview-content">
+                    <header class="section-header"><h2>Overview</h2></header>
+                    <div class="intro-layout">
+                        <figure class="intro-thumb">
+                            <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-comm-drawer.webp" data-lightbox-image>
+                                <img src="../../assets/work/allin/comm/secrets-comm-drawer_thumb.webp" alt="Shipped white-label communication drawer in the Secrets Playa Mujeres mobile app" loading="lazy" />
+                            </a>
+                            <figcaption class="caption">Shipped white-label communication drawer on the shared hospitality platform</figcaption>
+                        </figure>
+                        <p>As Lead UX Designer, I architected an onboard guest communication and social discovery module for cruise ships and multi-property resorts. Operating over bandwidth-constrained satellite networks, the system unified SIP VoIP calling, real-time chat, and guest profiles into a reusable white-label framework without introducing UI debt or bloating native app update sizes.</p>
+                    </div>
+                    <h3 class="list__title">Architectural priorities</h3>
+                    <ul class="list list--check">
+                        <li>Design for local ship-server sync and intermittent satellite connectivity</li>
+                        <li>Prevent component drift across iOS, Android, and white-label brand themes</li>
+                        <li>Govern privacy toggles, cabin pairing, and edge-case error states</li>
+                    </ul>
+                </div>
+                
+                <aside class="component-summary">
+                    <h3>Project Summary</h3>
+                    <dl>
+                        <dt>Role</dt><dd>Lead UX &amp; Systems Designer (Allin Interactive / AMResorts)</dd>
+                        <dt>Deliverables</dt><dd>End-to-End System Flowcharts, 29-Screen State Specifications, Avatar Sizing Tokens, White-Label UI</dd>
+                        <dt>Capabilities</dt><dd>SIP VoIP Calling, Group &amp; 1:1 Chat, Cabin/Room Pairing, Social OAuth Sync, Privacy &amp; Block Controls</dd>
+                    </dl>
+                </aside>
+            </section>
+            
+            <section id="constraints" class="case-section">
+                <div class="pattern-intro thumb">
+                    <header class="section-header"><h2>System Architecture</h2></header>
+                    <div class="intro-layout">
+                        <figure class="intro-thumb">
+                            <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/mermaid-system-flow.svg" data-lightbox-image data-lightbox-zoom>
+                                <img src="../../assets/work/allin/comm/mermaid_thumb.png" alt="Mermaid flowchart illustrating local ship server sync, cabin registration, OAuth login, and privacy routing" loading="lazy" />
+                            </a>
+                            <figcaption class="caption">End-to-end authentication, ship-to-cloud sync, and permission routing flow </figcaption>
+                        </figure>
+                        <div class="research-copy">
+                            <p>Before producing interface screens, I <a class="text-link" href="../../assets/work/allin/comm/mermaid-system-flow.svg" target="_blank">mapped the background synchronization ↗</a>, reservation pairing, and permission logic required at sea. Because vessels run on local onboard servers while underway and sync to the cloud when docked, every profile state and social connection needed deterministic offline fallbacks.</p>
+                            <p>I separated primary cabin billing registration from individual guest profiles so families and roommates could share a single stateroom reservation while maintaining independent social opt-in, OAuth photo imports, and granular contact permissions.</p>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list">
+                    <li>Mapped local ship-server to cloud sync states for docked vs. at-sea connectivity</li>
+                    <li>Structured multi-guest cabin profile selection tied to a single reservation</li>
+                    <li>Defined system-level privacy toggles (Hide from Search, Contacts-Only SIP/Chat, Do Not Disturb)</li>
+                </ul>
+            </section>
+            
+            <section id="mockups" class="case-section">
+                <header class="section-header"><h2>State Logic &amp; Wireframes</h2></header>
+                <p>Across 29 annotated wireframe screens, I documented user flows, error-prevention guardrails, and a 4-tier avatar sizing specification so engineering teams could build and validate every state consistently.</p>
+            </section>
+            
+            <div class="pattern-slides pattern-slides--pagination comm-walkthrough" data-playback aria-label="Communication feature wireframe and specification walkthrough">
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/wireframes-01-onboarding-menu.webp" alt="Wireframes showing multi-guest cabin profile selection, OAuth opt-in, and Communication Menu with NEW feature badges" loading="lazy" />
+                    <figcaption class="slide-caption">Screens 01–07: Multi-guest cabin pairing, OAuth opt-in, and time-boxed “NEW” update badge governance.</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/wireframes-02-onboarding-menu.webp" alt="Wireframes showing multi-guest cabin profile selection, OAuth opt-in, and Communication Menu with NEW feature badges" loading="lazy" />
+                    <figcaption class="slide-caption">Screens 08-09: Multi-guest cabin pairing, OAuth opt-in, and time-boxed “NEW” update badge governance.</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/wireframes-03-onboarding-menu.webp" alt="Wireframes showing Find Guests filters, block confirmation modal, duplicate contact warning, and disabled button states" loading="lazy" />
+                    <figcaption class="slide-caption">Screens 10-15: Guest search filtering, block confirmation modals, duplicate-contact guardrails, and disabled UI states.</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/wireframes-04-onboarding-menu.webp" alt="Wireframes showing Find Guests filters, block confirmation modal, duplicate contact warning, and disabled button states" loading="lazy" />
+                    <figcaption class="slide-caption">Screens 16-18: Guest search filtering, block confirmation modals, duplicate-contact guardrails, and disabled UI states.</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/wireframes-05-guest-edge-cases.webp" alt="Wireframes showing Find Guests filters, block confirmation modal, duplicate contact warning, and disabled button states" loading="lazy" />
+                    <figcaption class="slide-caption">Screens 19–23d: Guest search filtering, block confirmation modals, duplicate-contact guardrails, and disabled UI states.</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/wireframes-06-sip-chat-threads.webp" alt="Wireframes showing SIP VoIP contacts, recent calls, and multi-recipient group chat headers" loading="lazy" />
+                    <figcaption class="slide-caption">Screens 24–29: Unified SIP VoIP dialer logs and expandable group chat recipient headers.</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="../../assets/work/allin/comm/spec-07-avatar-sizes.webp" alt="Component sizing specification defining X-Small, Small, Medium, and Large profile avatar tokens" loading="lazy" />
+                    <figcaption class="slide-caption">Component Token Spec: 4-tier profile avatar sizing (XS–LG) governing group chat clusters, SIP logs, and guest profiles.</figcaption>
+                </figure>
+            </div>
+            
+            <!-- 4. WHITE-LABEL DELIVERY (INITIAL SINGLE SCREENSHOT)
+            <section id="delivery" class="case-section">
+                <div class="pattern-intro thumb">
+                    <header class="section-header"><h2>White-Label Delivery</h2></header>
+                    <div class="intro-layout">
+                        <figure class="intro-thumb">
+                            <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-sip-keypad.png" data-lightbox-image>
+                                <img src="../../assets/work/allin/comm/secrets-sip-keypad.png" alt="Shipped SIP VoIP keypad interface themed for Secrets Playa Mujeres" loading="lazy" />
+                            </a>
+                            <figcaption class="caption">Production SIP keypad and resort extension tabs in Secrets Playa Mujeres</figcaption>
+                        </figure>
+                        <p>Because the core platform served both cruise lines and luxury all-inclusive resorts (AMResorts), the communication module was engineered as a white-label component system. Brand-specific color tokens and typography layered cleanly onto the shared room-pairing, SIP keypad, and permission-gating flows—proven in production across properties including Secrets Playa Mujeres.</p>
+                    </div>
+                </div>
+            </section>-->
+
+            <!-- 4. WHITE-LABEL DELIVERY -->
+            <section id="delivery" class="case-section">
+                <header class="section-header"><h2>White-Label Delivery</h2></header>
+                <p>Because the core platform served both cruise lines and luxury all-inclusive resorts (AMResorts), the communication module was engineered as a white-label component system. Brand-specific color tokens and typography layered cleanly onto the shared room-pairing, SIP keypad, and permission-gating flows—proven in production across AMResorts and Spas properties including Secrets, Breathless, Dreams, Now, and Zoetry.</p>
+                
+                <div class="comm-whitelabel__grid">
+                    <figure>
+                        <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-comm-drawer.webp" data-lightbox-image>
+                            <img src="../../assets/work/allin/comm/secrets-comm-drawer.webp" alt="Secrets Playa Mujeres app slide-out communication drawer showing Phone, Chat, Messages, and Staff Chat" loading="lazy" />
+                        </a>
+                        <figcaption class="caption"><strong>Unified Drawer:</strong> Shared navigation pattern themed for Secrets Resorts Unlimited Connectivity.</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-messages-gate.webp" data-lightbox-image>
+                            <img src="../../assets/work/allin/comm/secrets-messages-gate.webp" alt="Empty state gate prompting unregistered users to register their device before messaging" loading="lazy" />
+                        </a>
+                        <figcaption class="caption"><strong>Permission Gating:</strong> Unregistered device state guiding guests into the pairing flow.</figcaption>
+                    </figure>
+                    
+                    <figure>
+                        <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-pair-iphone.webp" data-lightbox-image>
+                            <img src="../../assets/work/allin/comm/secrets-pair-iphone.webp" alt="Pair Your iPhone screen requiring room number and reservation holder name" loading="lazy" />
+                        </a>
+                        <figcaption class="caption"><strong>Room Registration:</strong> Production implementation of the cabin/room pairing flow.</figcaption>
+                    </figure>
+                    
+                    <figure>
+                        <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-sip-keypad.webp" data-lightbox-image>
+                            <img src="../../assets/work/allin/comm/secrets-sip-keypad.webp" alt="In-app SIP phone keypad with Resort numbers, Contacts, Call, and Recent tabs" loading="lazy" />
+                        </a>
+                        <figcaption class="caption"><strong>SIP VoIP Module:</strong> Standardized dialer and tab architecture enabling resort-wide Wi-Fi calling.</figcaption>
+                    </figure>
+                    
+                </div>
+            </section>
+
+            
+            <!-- SYSTEM GOVERNANCE GRID -->
+            <section class="case-section comm-governance">
+                <header class="section-header"><h2>System Governance</h2></header>
+                <div class="comm-governance__grid">
+                    <article>
+                        <span>01</span><h3>Cabin Pairing</h3>
+                        <div class="comm-governance__visual comm-governance__visual--build" aria-hidden="true">
+                            <div class="comm-window">
+                                <div class="comm-window__bar"><span class="comm-window__lights"></span><span>AUTH · RESERVATION</span></div>
+                                <div class="comm-build__lines">
+                                    <span>› verify_room_id()</span>
+                                    <span>› load_cabin_profiles()</span>
+                                    <span>› bind_billing_account()</span>
+                                </div>
+                                <div class="comm-build__status"><span class="comm-status-dot"></span> PROFILES SYNCED <small>2 ACTIVE</small></div>
+                            </div>
+                        </div>
+                        <p>Decoupled primary stateroom billing from individual guest profiles so multiple guests share one booking without data collisions.</p>
+                    </article>
+                    
+                    <article>
+                        <span>02</span><h3>Safety Guardrails</h3>
+                        <div class="comm-governance__visual comm-governance__visual--ide" aria-hidden="true">
+                            <div class="comm-window">
+                                <div class="comm-window__bar"><span class="comm-window__lights"></span><span>PRIVACY · STATES</span></div>
+                                <div class="comm-ide__code">
+                                    <span>[x] Hide from search</span>
+                                    <span>[x] Contacts-only SIP</span>
+                                    <strong>! Block disables actions</strong>
+                                    <span>[x] Do Not Disturb</span>
+                                </div>
+                                <div class="comm-ide__issue"><span>!</span> Confirmation required</div>
+                            </div>
+                        </div>
+                        <p>Specified confirmation modals, duplicate-add alerts, and disabled action states to protect guest safety and prevent accidental blocks.</p>
+                    </article>
+                    
+                    <article>
+                        <span>03</span><h3>Avatar Tokens</h3>
+                        <div class="comm-governance__visual comm-governance__visual--handoff" aria-hidden="true">
+                            <div class="comm-handoff__file"><span class="comm-handoff__folder">▣</span><span>Avatar Scale Spec<small>XS · SM · MD · LG</small></span></div>
+                            <div class="comm-handoff__checks">
+                                <span><b>✓</b> XS group cluster</span>
+                                <span><b>✓</b> SM SIP &amp; chat lists</span>
+                                <span><b>✓</b> MD/LG profile views</span>
+                            </div>
+                        </div>
+                        <p>Standardized 4 profile image ratios across modules to reduce memory footprint over satellite bandwidth and prevent layout shift.</p>
+                    </article>
+                    
+                    <article>
+                        <span>04</span><h3>White-Label UI</h3>
+                        <div class="comm-governance__visual comm-governance__visual--handoff" aria-hidden="true">
+                            <div class="comm-handoff__file"><span class="comm-handoff__folder">▣</span><span>Multi-Brand Theme<small>Cruise · AMResorts</small></span></div>
+                            <div class="comm-handoff__checks">
+                                <span><b>✓</b> Room pairing gate</span>
+                                <span><b>✓</b> SIP VoIP dialer</span>
+                                <span><b>✓</b> Zero code forks</span>
+                            </div>
+                        </div>
+                        <p>Shipped identical interaction contracts across cruise and resort brands (including Secrets Playa Mujeres) via theme-level styling.</p>
+                    </article>
+                </div>
+            </section>
+            
+            <!-- REFLECTION -->
+            <section class="case-section comm-reflection">
+                <div class="pattern-intro">
+                    <header class="section-header"><h2>Reflection</h2></header>
+                    <div class="intro-layout">
+                        <p>Architecting this module demonstrated that scalable product design relies on clear system contracts rather than isolated screens. By defining offline sync rules, privacy states, and reusable component tokens up front, the team delivered a real-time communication layer across ships and resorts without fragmenting the shared codebase.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="case-footer">
+            <p class="copyright">&copy; 2026 Angela Wallace Design</p>
+            <!--<div class="theme-switcher" aria-label="Color theme">
+                <button class="theme-switcher__button" type="button" data-theme-option="default" aria-pressed="true">AWD</button>
+                <button class="theme-switcher__button" type="button" data-theme-option="dark" aria-pressed="false">Dark</button>
+                <button class="theme-switcher__button" type="button" data-theme-option="night" aria-pressed="false">Night</button>
+            </div>-->
+        </footer>
+    </article>
+    
+    <script type="module" src="../../js/case-study.js?v=dom-ready-reveal"></script>
+    <script src="../designing-with-ai/image-zoom-lightbox/image-zoom-lightbox.js?v=diagram-zoom"></script>
+    <script type="module" src="../../shared/js/base.js"></script>
+</body>
+</html>

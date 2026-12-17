@@ -8,7 +8,7 @@ import {
 } from "./interactions.js?v=smooth-scroll-3";
 
 initThemeControls();
-initPageLoad();
+initPageLoad({ onDomReady: document.body.classList.contains('case-study-page') });
 initPageTransitions();
 initSmoothAnchors();
 initPatternSlides();

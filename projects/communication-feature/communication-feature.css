@@ -1,3 +1,11 @@
+.case-study-page {
+  opacity: 1;
+}
+
+.case-study-page.fade-out {
+  opacity: 0;
+}
+
 .designing-ai-case-study.comm-case-study > header > .comm-hero {
   position: relative;
   width: 100%;
@@ -37,11 +45,28 @@
   padding-top: 70px;
 }
 
+.comm-case-study .case-section:first-child {
+  padding-top: 0;
+}
+
+.comm-case-study .case-section:not(.case-overview) {
+  gap: 0;
+}
+
 .comm-case-study .section-header > * {
   font-size: 25px;
   line-height: 1.2;
   padding: 0 0 9px;
-  margin-bottom: 16px;
+  margin: 0 0 0.5rem;
+}
+
+.comm-case-study .case-section > .list__title {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.comm-case-study .case-section > .list__title + .list {
+  margin-top: 0;
 }
 
 .comm-case-study .case-overview {
@@ -60,7 +85,7 @@
 .comm-case-study .pattern-intro .intro-thumb {
   display: block;
   flex: 0 0 200px;
-  margin: 0;
+  margin: 0.5rem 0 0;
 }
 
 .comm-case-study .intro-thumb img {
@@ -379,6 +404,10 @@
 
   .comm-case-study .case-section {
     padding-top: 64px;
+  }
+
+  .comm-case-study .case-section:first-child {
+    padding-top: 0;
   }
 
   .comm-case-study .case-overview .intro-layout,

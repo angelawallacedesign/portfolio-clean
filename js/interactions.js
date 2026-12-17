@@ -71,7 +71,7 @@ function handleTransitionClick(e) {
   }, 220);
 }
 
-export function initPageLoad() {
+export function initPageLoad({ onDomReady = false } = {}) {
   let loaded = false;
 
   const markLoaded = () => {
@@ -84,10 +84,10 @@ export function initPageLoad() {
     });
   };
 
-  if (document.readyState === 'complete') {
+  if (document.readyState === 'complete' || (onDomReady && document.readyState !== 'loading')) {
     markLoaded();
   } else {
-    window.addEventListener('load', markLoaded, { once: true });
+    (onDomReady ? document : window).addEventListener(onDomReady ? 'DOMContentLoaded' : 'load', markLoaded, { once: true });
   }
 }
 

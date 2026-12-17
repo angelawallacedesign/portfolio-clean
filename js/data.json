@@ -23,7 +23,7 @@
     "disciplines": "System architecture, Interaction design, Design governance",
     "notes": "Defined end-to-end ship-to-cloud sync states, multi-guest cabin pairing, privacy guardrails, and a 4-tier avatar token spec across 29 wireframe screens—shipped in production across white-label resort and cruise apps.",
     "caption": "Shipboard sync architecture & white-label communication UI",
-    "imageUrl": "assets/work/allin/comm/comm-hero.webp",
+    "imageUrl": "assets/work/allin/comm/comm-hero.jpg",
     "featuredUrl": ""
   }
 },

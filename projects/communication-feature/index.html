@@ -155,110 +155,18 @@
             <div class="comm-build__status"><span class="comm-status-dot"></span> PROFILES SYNCED <small>2 ACTIVE</small></div>
           </div>
         </div>
-    </header>
-    
-    <article class="designing-ai-case-study comm-case-study">
-        <header>
-            <div class="comm-hero" role="img" aria-label="Shipboard and resort communication platform architecture overview">
-                <img src="../../assets/work/allin/comm/comm-hero.jpg" alt="Hero image of cruise ship in the middle of the ocean" fetchpriority="high" />
-            </div>
-            <div class="designing-ai-case-study__title">
-                <h1 class="section-heading">
-                    <span class="heading-main">Communication</span>
-                    <span class="heading-accent">feature</span>
-                </h1>
-                <p class="cs-eyebrow">Case Study</p>
-            </div>
-        </header>
-        
-        <main class="case-body">
-            <section id="overview" class="case-section case-overview">
-                <div class="overview-content">
-                    <header class="section-header"><h2>Overview</h2></header>
-                    <div class="intro-layout">
-                        <figure class="intro-thumb">
-                            <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/secrets-comm-drawer.webp" data-lightbox-image>
-                                <img src="../../assets/work/allin/comm/secrets-comm-drawer_thumb.webp" alt="Shipped white-label communication drawer in the Secrets Playa Mujeres mobile app" loading="lazy" />
-                            </a>
-                            <figcaption class="caption">Shipped white-label communication drawer on the shared hospitality platform</figcaption>
-                        </figure>
-                        <p>As Lead UX Designer for this feature, I architected an onboard guest communication and social discovery module for cruise ships and multi-property resorts. Operating over bandwidth-constrained satellite networks, the system unified SIP VoIP calling, real-time chat, and guest profiles into a reusable white-label framework without introducing UI debt or bloating native app update sizes.</p>
-                    </div>
-                    <h3 class="list__title">Architectural priorities</h3>
-                    <ul class="list list--check">
-                        <li>Design for local ship-server sync and intermittent satellite connectivity</li>
-                        <li>Prevent component drift across iOS, Android, and white-label brand themes</li>
-                        <li>Govern privacy toggles, cabin pairing, and edge-case error states</li>
-                    </ul>
-                </div>
-                
-                <aside class="component-summary">
-                    <h3>Project Summary</h3>
-                    <dl>
-                        <dt>Role</dt><dd>Lead UX &amp; Systems Designer (Allin Interactive / AMResorts)</dd>
-                        <dt>Deliverables</dt><dd>End-to-End System Flowcharts, 29-Screen State Specifications, Avatar Sizing Tokens, White-Label UI</dd>
-                        <dt>Capabilities</dt><dd>SIP VoIP Calling, Group &amp; 1:1 Chat, Cabin/Room Pairing, Social OAuth Sync, Privacy &amp; Block Controls</dd>
-                    </dl>
-                </aside>
-            </section>
-            
-            <section id="constraints" class="case-section">
-                <div class="pattern-intro thumb">
-                    <header class="section-header"><h2>System Architecture</h2></header>
-                    <div class="intro-layout">
-                        <figure class="intro-thumb">
-                            <a class="u-image-lightbox-trigger" href="../../assets/work/allin/comm/mermaid-system-flow.svg" data-lightbox-image>
-                                <img src="../../assets/work/allin/comm/mermaid_thumb.png" alt="Mermaid flowchart illustrating local ship server sync, cabin registration, OAuth login, and privacy routing" loading="lazy" />
-                            </a>
-                            <figcaption class="caption">End-to-end authentication, ship-to-cloud sync, and permission routing flow </figcaption>
-                        </figure>
-                        <div class="research-copy">
-                            <p>Before producing interface screens, I <a class="text-link" href="../../assets/work/allin/comm/mermaid-system-flow.svg" target="_blank">mapped the background synchronization ↗</a>, reservation pairing, and permission logic required at sea. Because vessels run on local onboard servers while underway and sync to the cloud when docked, every profile state and social connection needed deterministic offline fallbacks.</p>
-                            <p>I separated primary cabin billing registration from individual guest profiles so families and roommates could share a single stateroom reservation while maintaining independent social opt-in, OAuth photo imports, and granular contact permissions.</p>
-                        </div>
-                    </div>
-                </div>
-                <ul class="list">
-                    <li>Mapped local ship-server to cloud sync states for docked vs. at-sea connectivity</li>
-                    <li>Structured multi-guest cabin profile selection tied to a single reservation</li>
-                    <li>Defined system-level privacy toggles (Hide from Search, Contacts-Only SIP/Chat, Do Not Disturb)</li>
-                </ul>
-            </section>
-            
-            <section id="mockups" class="case-section">
-                <header class="section-header"><h2>State Logic &amp; Wireframes</h2></header>
-                <p>Across 29 annotated wireframe screens, I documented user flows, error-prevention guardrails, and a 4-tier avatar sizing specification so engineering teams could build and validate every state consistently.</p>
-            </section>
-            
-            <div class="pattern-slides pattern-slides--pagination comm-walkthrough" data-playback aria-label="Communication feature wireframe and specification walkthrough">
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/wireframes-01-onboarding-menu.webp" alt="Wireframes showing multi-guest cabin profile selection, OAuth opt-in, and Communication Menu with NEW feature badges" loading="lazy" />
-                    <figcaption class="slide-caption">Screens 01–07: Multi-guest cabin pairing, OAuth opt-in, and time-boxed “NEW” update badge governance.</figcaption>
-                </figure>
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/wireframes-02-onboarding-menu.webp" alt="Wireframes showing multi-guest cabin profile selection, OAuth opt-in, and Communication Menu with NEW feature badges" loading="lazy" />
-                    <figcaption class="slide-caption">Screens 08-09: Multi-guest cabin pairing, OAuth opt-in, and time-boxed “NEW” update badge governance.</figcaption>
-                </figure>
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/wireframes-03-onboarding-menu.webp" alt="Wireframes showing Find Guests filters, block confirmation modal, duplicate contact warning, and disabled button states" loading="lazy" />
-                    <figcaption class="slide-caption">Screens 10-15: Guest search filtering, block confirmation modals, duplicate-contact guardrails, and disabled UI states.</figcaption>
-                </figure>
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/wireframes-04-onboarding-menu.webp" alt="Wireframes showing Find Guests filters, block confirmation modal, duplicate contact warning, and disabled button states" loading="lazy" />
-                    <figcaption class="slide-caption">Screens 16-18: Guest search filtering, block confirmation modals, duplicate-contact guardrails, and disabled UI states.</figcaption>
-                </figure>
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/wireframes-05-guest-edge-cases.webp" alt="Wireframes showing Find Guests filters, block confirmation modal, duplicate contact warning, and disabled button states" loading="lazy" />
-                    <figcaption class="slide-caption">Screens 19–23d: Guest search filtering, block confirmation modals, duplicate-contact guardrails, and disabled UI states.</figcaption>
-                </figure>
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/wireframes-06-sip-chat-threads.webp" alt="Wireframes showing SIP VoIP contacts, recent calls, and multi-recipient group chat headers" loading="lazy" />
-                    <figcaption class="slide-caption">Screens 24–29: Unified SIP VoIP dialer logs and expandable group chat recipient headers.</figcaption>
-                </figure>
-                <figure class="slide">
-                    <img src="../../assets/work/allin/comm/spec-07-avatar-sizes.webp" alt="Component sizing specification defining X-Small, Small, Medium, and Large profile avatar tokens" loading="lazy" />
-                    <figcaption class="slide-caption">Component Token Spec: 4-tier profile avatar sizing (XS–LG) governing group chat clusters, SIP logs, and guest profiles.</figcaption>
-                </figure>
+        <p>Decoupled primary stateroom billing registration from individual guest profiles so multiple adult guests share one booking without data collisions.</p>
+      </article>
+      <article>
+        <span>02</span><h3>Safety Guardrails</h3>
+        <div class="comm-governance__visual comm-governance__visual--ide" aria-hidden="true">
+          <div class="comm-window">
+            <div class="comm-window__bar"><span class="comm-window__lights"></span><span>PRIVACY · STATES</span></div>
+            <div class="comm-ide__code">
+              <span>[x] Hide from search</span>
+              <span>[x] Contacts-only SIP</span>
+              <strong>! Block disables actions</strong>
+              <span>[x] Do Not Disturb</span>
             </div>
             <div class="comm-ide__issue"><span>!</span> Confirmation required</div>
           </div>

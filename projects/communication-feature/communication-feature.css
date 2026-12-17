@@ -1,3 +1,11 @@
+.case-study-page {
+  opacity: 1;
+}
+
+.case-study-page.fade-out {
+  opacity: 0;
+}
+
 .designing-ai-case-study.comm-case-study > header > .comm-hero {
   position: relative;
   width: 100%;

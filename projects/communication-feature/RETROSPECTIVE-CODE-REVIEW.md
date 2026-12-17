@@ -12,6 +12,7 @@ The Mermaid flowchart opened in a lightbox that constrained the SVG to the viewp
 
 - Case-study pages now call `initPageLoad({ onDomReady: true })`. The initializer reveals the body at `DOMContentLoaded`, while its default `load` behavior remains available to other pages.
 - Removed the invalid external stylesheet links and their preconnect hints from this page.
+- Follow-up: the current `index.html` had restored those bare external stylesheet URLs and old asset versions. Removed them again, enabled the Mermaid zoom trigger on the current page, and made the case-study body visible directly in its own CSS. This removes the page's dependency on JavaScript for initial visibility while preserving the exit fade.
 - The Mermaid trigger opts into a zoomable lightbox with `data-lightbox-zoom`. Zoom in, zoom out, and reset buttons scale the SVG from 100% through 800%. The viewport scrolls in both directions, keeps the viewed center when zooming, and supports Ctrl plus wheel zoom. Other lightbox images retain their existing presentation.
 - The spacing annotations were addressed in `communication-feature.css`: the first section starts without top padding, section headings no longer add extra bottom margin, and list headings sit closer to their lists.
 

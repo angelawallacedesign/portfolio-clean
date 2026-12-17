@@ -406,10 +406,6 @@
     padding-top: 64px;
   }
 
-  .comm-case-study .case-section:first-child {
-    padding-top: 0;
-  }
-
   .comm-case-study .case-overview .intro-layout,
   .comm-case-study .pattern-intro .intro-layout {
     flex-direction: column;

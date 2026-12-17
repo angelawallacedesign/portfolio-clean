@@ -845,7 +845,8 @@ html.work-page body.work-archive {
 }
 
 .work-project-list .project-card .heading-accent {
-  font-size: 1.6875rem;
+  font-size: 1.75rem;
+  font-family: var(--font-serif-text);
 }
 
 .work-project-list .project-meta {

@@ -1,9 +1,8 @@
 [
   {
   "id": "communication-feature",
-  "featured": true,
+  "featured": false,
   "category": "case-studies",
-  "hidden": true,
   "layout": "left",
   "heading": {
     "title": "Communication feature",

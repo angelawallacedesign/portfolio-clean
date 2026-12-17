@@ -39,21 +39,66 @@
     image.className = 'u-image-lightbox-image';
     image.alt = '';
 
+    const viewport = document.createElement('div');
+    viewport.className = 'u-image-lightbox-viewport';
+    viewport.append(image);
+
+    const controls = document.createElement('div');
+    controls.className = 'u-image-lightbox-controls';
+    const zoomOut = document.createElement('button');
+    const zoomIn = document.createElement('button');
+    const zoomReset = document.createElement('button');
+    for (const [button, label, symbol] of [
+      [zoomOut, 'Zoom out', '−'],
+      [zoomReset, 'Reset zoom', '100%'],
+      [zoomIn, 'Zoom in', '+']
+    ]) {
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.textContent = symbol;
+      controls.append(button);
+    }
+
     const caption = document.createElement('figcaption');
     caption.className = 'u-image-lightbox-caption';
 
-    figure.append(image, caption);
+    figure.append(viewport, controls, caption);
     dialog.append(closeButton, figure);
     overlay.append(dialog);
     document.body.append(overlay);
 
     let activeTrigger = null;
+    let zoom = 1;
+    const zoomLevels = [1, 1.5, 2, 3, 4, 6, 8];
+
+    function setZoom(nextZoom) {
+      zoom = Math.min(8, Math.max(1, nextZoom));
+      const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
+      const centerY = viewport.scrollTop + viewport.clientHeight / 2;
+      const ratio = zoom / (Number(image.dataset.zoom) || 1);
+      image.style.width = `${zoom * 100}%`;
+      image.dataset.zoom = String(zoom);
+      requestAnimationFrame(() => {
+        viewport.scrollLeft = centerX * ratio - viewport.clientWidth / 2;
+        viewport.scrollTop = centerY * ratio - viewport.clientHeight / 2;
+      });
+      zoomOut.disabled = zoom === 1;
+      zoomIn.disabled = zoom === 8;
+    }
 
     function openLightbox(trigger) {
       const thumbnail = trigger.querySelector('img');
       const description = thumbnail?.getAttribute('alt')?.trim() || '';
 
       activeTrigger = trigger;
+      const zoomable = trigger.hasAttribute('data-lightbox-zoom');
+      dialog.classList.toggle('u-image-lightbox-dialog--zoomable', zoomable);
+      image.style.width = '';
+      image.dataset.zoom = '1';
+      zoom = 1;
+      zoomOut.disabled = true;
+      zoomIn.disabled = false;
+      viewport.scrollTo(0, 0);
       image.src = trigger.href;
       image.alt = description;
       caption.textContent = description;
@@ -72,6 +117,7 @@
       overlay.setAttribute('aria-hidden', 'true');
       document.documentElement.classList.remove(scrollLockClass);
       image.removeAttribute('src');
+      image.style.width = '';
       image.alt = '';
       caption.textContent = '';
 
@@ -94,6 +140,14 @@
     });
 
     closeButton.addEventListener('click', closeLightbox);
+    zoomOut.addEventListener('click', () => setZoom(zoomLevels[Math.max(0, zoomLevels.indexOf(zoom) - 1)]));
+    zoomIn.addEventListener('click', () => setZoom(zoomLevels[Math.min(zoomLevels.length - 1, zoomLevels.indexOf(zoom) + 1)]));
+    zoomReset.addEventListener('click', () => setZoom(1));
+    viewport.addEventListener('wheel', (event) => {
+      if (!dialog.classList.contains('u-image-lightbox-dialog--zoomable') || !event.ctrlKey) return;
+      event.preventDefault();
+      (event.deltaY < 0 ? zoomIn : zoomOut).click();
+    }, { passive: false });
 
     overlay.addEventListener('click', (event) => {
       if (event.target === overlay) {
@@ -110,8 +164,17 @@
         event.preventDefault();
         closeLightbox();
       } else if (event.key === 'Tab') {
-        event.preventDefault();
-        closeButton.focus({ preventScroll: true });
+        const focusable = dialog.classList.contains('u-image-lightbox-dialog--zoomable')
+          ? [closeButton, zoomOut, zoomReset, zoomIn]
+          : [closeButton];
+        const index = focusable.indexOf(document.activeElement);
+        if (event.shiftKey && index <= 0) {
+          event.preventDefault();
+          focusable[focusable.length - 1].focus();
+        } else if (!event.shiftKey && index === focusable.length - 1) {
+          event.preventDefault();
+          focusable[0].focus();
+        }
       }
     });
 

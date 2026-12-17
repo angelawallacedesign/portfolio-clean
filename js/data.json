@@ -3,6 +3,7 @@
   "id": "communication-feature",
   "featured": true,
   "category": "case-studies",
+  "hidden": true,
   "layout": "left",
   "heading": {
     "title": "Communication feature",

@@ -1,5 +1,33 @@
 [
   {
+  "id": "communication-feature",
+  "featured": true,
+  "category": "case-studies",
+  "layout": "left",
+  "heading": {
+    "title": "Communication feature",
+    "main": "Communication",
+    "accent": "feature"
+  },
+  "year": 2016,
+  "users": 1000000,
+  "complexity": 5,
+  "opacity": 1,
+  "hasCaseStudy": true,
+  "htmlInclude": "projects/communication-feature/",
+  "meta": {
+    "type": "Enterprise shipboard & resort communication system",
+    "client": "Allin Interactive / AMResorts",
+    "role": "UX & Systems Designer",
+    "impact": "Architected an offline-first SIP VoIP calling, real-time chat, and guest discovery system engineered for satellite bandwidth constraints and white-label deployment across cruise ships and luxury resorts.",
+    "disciplines": "System architecture, Interaction design, Design governance",
+    "notes": "Defined end-to-end ship-to-cloud sync states, multi-guest cabin pairing, privacy guardrails, and a 4-tier avatar token spec across 29 wireframe screens—shipped in production across white-label resort and cruise apps.",
+    "caption": "Shipboard sync architecture & white-label communication UI",
+    "imageUrl": "assets/work/allin/comm/comm-hero.jpg",
+    "featuredUrl": ""
+  }
+},
+  {
     "id": "motion-studio",
     "featured": false,
     "category": "prototypes",

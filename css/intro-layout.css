@@ -177,6 +177,13 @@ PATTERNS
   line-height: 0.7;
 }
 
+.metric-caption {
+  margin: -60px auto 0;
+  font-size: small;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
 /* =========================
 VERTICAL CONTAINERS
 ========================= */

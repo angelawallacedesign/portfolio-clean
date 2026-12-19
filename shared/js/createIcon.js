@@ -32,7 +32,7 @@ export function createIcon(name, size = 24) {
 
   const svg = document.createElementNS(svgNS, 'svg')
 
-  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('viewBox', icon.viewBox || '0 0 24 24')
   svg.setAttribute('width', size)
   svg.setAttribute('height', size)
   svg.setAttribute('fill', 'none')
@@ -42,7 +42,12 @@ export function createIcon(name, size = 24) {
   svg.setAttribute('stroke-linejoin', 'round')
   svg.setAttribute('aria-hidden', 'true')
 
-  icon.forEach(node => {
+  Object.entries(icon.svgAttrs || {}).forEach(([key, value]) => {
+    svg.setAttribute(toKebabCase(key), value)
+  })
+
+  const nodes = icon.nodes || icon
+  nodes.forEach(node => {
     svg.appendChild(createNode(node))
   })
 

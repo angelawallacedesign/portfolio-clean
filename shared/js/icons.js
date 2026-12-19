@@ -243,4 +243,49 @@ export const icons = {
       },
     },
   ],
+  accessibility: {
+    viewBox: '0 0 32 32',
+    svgAttrs: { strokeLinecap: 'butt', strokeLinejoin: 'miter' },
+    nodes: [{ type: 'defs', children: [{ type: 'clipPath', attrs: { id: 'metric-accessibility-clip' }, children: [{ type: 'rect', attrs: { width: 32, height: 32 } }] }] }, { type: 'g', attrs: { clipPath: 'url(#metric-accessibility-clip)' }, children: [{ type: 'path', attrs: { d: 'M13.5728 22.0779L4.5 33.8334M20.7113 14.7381H30.2917M20.7113 5.91603C20.7113 5.30875 20.5917 4.70742 20.3593 4.14637C20.1269 3.58532 19.7863 3.07554 19.3569 2.64613C18.9275 2.21672 18.4177 1.87609 17.8567 1.6437C17.2956 1.41131 16.6943 1.29169 16.087 1.29169C15.4797 1.29169 14.8784 1.41131 14.3173 1.6437C13.7563 1.87609 13.2465 2.21672 12.8171 2.64613C12.3877 3.07554 12.0471 3.58532 11.8147 4.14637C11.5823 4.70742 11.4627 5.30875 11.4627 5.91603C11.4627 6.5233 11.5823 7.12463 11.8147 7.68568C12.0471 8.24673 12.3877 8.75651 12.8171 9.18592C13.2465 9.61533 13.7563 9.95596 14.3173 10.1884C14.8784 10.4207 15.4797 10.5404 16.087 10.5404C16.6943 10.5404 17.2956 10.4207 17.8567 10.1884C18.4177 9.95596 18.9275 9.61533 19.3569 9.18592C19.7863 8.75651 20.1269 8.24673 20.3593 7.68568C20.5917 7.12463 20.7113 6.5233 20.7113 5.91603ZM2.16668 14.7381H15.3936L27.4357 30.7084H20.7113L12.7949 20.3596H2.16667L2.16668 14.7381Z', strokeWidth: 2 } }] }],
+  },
+  openarrow: [
+    {
+      type: 'path',
+      attrs: {
+        d: 'M10 21V10.5L6 14.5L2.5 11 L12 2L21.5 11L18 14.5L14 10.5V21',
+      },
+    },
+  ],
+  openuparrow: {
+    viewBox: '0 0 32 32',
+    svgAttrs: { strokeLinecap: 'butt', strokeLinejoin: 'miter' },
+    nodes: [{ type: 'path', attrs: { d: 'M8 19.3333L3.33333 14.6667L16 2.66667L28.6667 14.6667L24 19.3333L16 11.3333M12.6667 16.6667V28H18.6667V16.6667', strokeWidth: 2 } }],
+  },
+  wheelchair: [
+    {
+      type: 'path',
+      attrs: {
+        d: 'M19.5 4.5a2.5 2.5 0 1 1-5 0 a2.5 2.5 0 1 1 5 0 M3.5 10.5L11.5 6.5L15.5 14.5 M11 12A7 7 0 1 0 18 11',
+      },
+    },
+  ],
+  openlock: [
+    {
+      type: 'path',
+      attrs: {
+        d: 'M7 12V7A5 5 0 0 1 17 7M4 12H20V21H4Z',
+      },
+    },
+  ],
+  designsystem: {
+    viewBox: '0 0 32 32',
+    svgAttrs: { strokeLinecap: 'butt', strokeLinejoin: 'miter' },
+    nodes: [{ type: 'path', attrs: { d: 'M3.33333 16L16 22.6667L28.6667 16M3.33333 22L16 28.6667L28.6667 22M16 3.33333L28.6667 10L16 16.6667L3.33333 10L16 3.33333Z', strokeWidth: 2 } }],
+  },
+  increase: {
+    viewBox: '0 0 32 32',
+    svgAttrs: { strokeLinecap: 'butt', strokeLinejoin: 'miter' },
+    nodes: [{ type: 'path', attrs: { d: 'M5.33333 28.5667V18.4707H12.6667M12.6667 28.5667V11.344H20M20 3.624H26.6667V28.5667H20V3.624Z', strokeWidth: 2 } }],
+  },
 }
+

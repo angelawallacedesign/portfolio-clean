@@ -24,6 +24,8 @@
 html[data-theme="dark"] .awd-astro,
 html[data-theme="night"] .awd-astro {
   --am-muted: var(--theme-text-muted);
+  --am-body: var(--theme-text-body, var(--theme-text));
+  --am-line-strong: var(--theme-divider-strong, var(--theme-divider));
 }
 .awd-astro *, .awd-astro *::before, .awd-astro *::after { box-sizing: border-box; }
 .awd-astro h1,.awd-astro h2,.awd-astro h3,.awd-astro p,.awd-astro dl,.awd-astro dd,.awd-astro figure,.awd-astro blockquote {margin:0;padding:0;}

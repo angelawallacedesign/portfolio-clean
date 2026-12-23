@@ -63,24 +63,24 @@ html[data-theme="dark"],
 html[data-theme="night"] {
     color-scheme: dark;
 
-    --color-primary: #f4f3ee;
+    --color-primary: #C8CDE0;
     --color-secondary: #343d5d;
     --color-case-study-frame: #0c0c17;
     --color-surface: #0e0e1d;
     --color-surface-muted: #b23458;
     --color-divider: #343d5d;
-    --color-text: #f4f3ee;
-    --color-text-secondary: #cbeeff;
+    --color-text: #C8CDE0;
+    --color-text-secondary: #A9B4D0;
     --color-text-contrast: #121211;
-    --color-text-muted: #7783a8;
-    --color-icon: #f4f3ee;
+    --color-text-muted: #8995B8;
+    --color-icon: #C8CDE0;
 
     --theme-bg: #131524;
     --theme-surface: #0e0e1d;
     --theme-surface-muted: #b23458;
-    --theme-text: #f4f3ee;
-    --theme-text-body: #cbeeff;
-    --theme-text-muted: #7783a8;
+    --theme-text: #C8CDE0;
+    --theme-text-body: #A9B4D0;
+    --theme-text-muted: #8995B8;
     --theme-divider: #343d5d;
     --theme-divider-strong: #2c3786;
     --theme-frame: #0c0c17;

@@ -1,17 +1,13 @@
-// Hero variant: reuse the case-study dot and playback styles, retaining
-// the existing image crossfade instead of the case-study horizontal track.
+// The desktop visual alone controls the crossfade; stacked layouts stay on AMR.
 const carousel = document.querySelector('[data-am-hero-carousel]');
 if (carousel) {
+  const stage = carousel.querySelector('.am-hero-stage');
   const slides = [...carousel.querySelectorAll('.am-hero-slide')];
-  const controls = carousel.querySelector('.am-hero-controls');
-  const toggle = carousel.querySelector('.am-hero-toggle');
-  const dots = [...carousel.querySelectorAll('[data-slide-index]')];
-  const icon = toggle?.querySelector('img');
-  const playIcon = new URL('../assets/icons/slideshow-play.svg', import.meta.url);
-  const pauseIcon = new URL('../assets/icons/slideshow-pause.svg', import.meta.url);
+  const desktop = window.matchMedia('(min-width: 56rem)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
-  let paused = reduced.matches;
+  let clickedPause = false;
+  let hovered = false;
   let timer;
 
   function show(position) {
@@ -21,48 +17,56 @@ if (carousel) {
       if (i === index) slide.removeAttribute('aria-hidden');
       else slide.setAttribute('aria-hidden', 'true');
     });
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === index);
-      if (i === index) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
+  }
+
+  function canRotate() {
+    return desktop.matches && !reduced.matches;
   }
 
   function schedule() {
     clearInterval(timer);
-    if (!paused && !reduced.matches && !document.hidden &&
-        !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+    if (canRotate() && !clickedPause && !hovered && !document.hidden) {
       timer = setInterval(() => show(index + 1), 6500);
     }
   }
 
-  function updateToggle() {
-    toggle.setAttribute('aria-label', paused ? 'Play project images' : 'Pause project images');
-    toggle.setAttribute('aria-pressed', String(!paused));
-    icon.src = (paused ? playIcon : pauseIcon).href;
-    toggle.hidden = reduced.matches;
+  function togglePlayback() {
+    if (!canRotate()) return;
+    clickedPause = !clickedPause;
+    if (!clickedPause) hovered = false; // A second click resumes immediately.
+    stage.setAttribute('aria-pressed', String(clickedPause));
     schedule();
   }
 
-  if (slides.length > 1 && controls && toggle && icon && dots.length === slides.length) {
-    controls.hidden = false;
-    show(0);
-    toggle.addEventListener('click', () => { paused = !paused; updateToggle(); });
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
-    controls.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      if (!event.target.matches('[data-slide-index]')) return;
+  function syncViewport() {
+    if (canRotate()) {
+      stage.setAttribute('role', 'button');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('aria-label', 'Pause automatic project image rotation');
+      stage.setAttribute('aria-pressed', String(clickedPause));
+      hovered = stage.matches(':hover');
+    } else {
+      clickedPause = false;
+      hovered = false;
+      show(0);
+      ['role', 'tabindex', 'aria-label', 'aria-pressed'].forEach(name => stage.removeAttribute(name));
+    }
+    schedule();
+  }
+
+  if (stage && slides.length > 1) {
+    stage.addEventListener('mouseenter', () => { hovered = true; schedule(); });
+    stage.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+    stage.addEventListener('click', togglePlayback);
+    stage.addEventListener('keydown', event => {
+      if (!canRotate() || (event.key !== 'Enter' && event.key !== ' ')) return;
       event.preventDefault();
-      show(index + (event.key === 'ArrowRight' ? 1 : -1));
-      dots[index].focus();
-      schedule();
+      if (!event.repeat) togglePlayback();
     });
-    carousel.addEventListener('mouseenter', schedule);
-    carousel.addEventListener('mouseleave', schedule);
-    carousel.addEventListener('focusin', schedule);
-    carousel.addEventListener('focusout', () => setTimeout(schedule, 0));
+    desktop.addEventListener('change', syncViewport);
+    reduced.addEventListener('change', syncViewport);
     document.addEventListener('visibilitychange', schedule);
-    reduced.addEventListener('change', () => { paused = reduced.matches; updateToggle(); });
-    updateToggle();
+    show(0);
+    syncViewport();
   }
 }

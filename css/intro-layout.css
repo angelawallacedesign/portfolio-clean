@@ -1021,11 +1021,3 @@ BREAKPOINT QUERIES
   }
     
 }
-
-/* Match the stacked homepage hero breakpoint; other taglines stay unchanged. */
-@media (max-width:55.999rem) {
-  .intro-layout #services .tagline {
-    font-size:1.25rem;
-    line-height:26px;
-  }
-}

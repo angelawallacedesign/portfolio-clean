@@ -56,34 +56,47 @@
     --theme-accent: var(--color-accent);
 }
 
-/* Astro dark palette. Keep Night as a compatibility alias for the existing
-   moon/sun toggle and saved AWD theme preferences. */
 html[data-theme="dark"],
-[data-theme="dark"],
+[data-theme="dark"] {
+    --color-primary: #ffffff;
+    --color-secondary: #233037;
+    --color-case-study-frame: #0b1113;
+    --color-surface: #0b1113;
+    --color-surface-muted: #172329;
+    --color-divider: #354148;
+    --color-text: #ffffff;
+    --color-text-contrast: #000000;
+    --color-text-muted: #bcc2c5;
+    --color-icon: #dce2e5;
+
+    --theme-bg: #0b1113;
+    --theme-surface: #121a1e;
+    --theme-surface-muted: #1b282e;
+    --theme-text: #ffffff;
+    --theme-text-muted: #bcc2c5;
+    --theme-divider: #354148;
+    --theme-frame: #233037;
+}
+
 html[data-theme="night"] {
-    color-scheme: dark;
+    --color-primary: #f1f6ff;
+    --color-secondary: #141a28;
+    --color-case-study-frame: #080b12;
+    --color-surface: #0c111d;
+    --color-surface-muted: #151d2c;
+    --color-divider: #273149;
+    --color-text: #f1f6ff;
+    --color-text-contrast: #07101e;
+    --color-text-muted: #9ca8c0;
+    --color-icon: #d9e4f8;
 
-    --color-primary: #C8CDE0;
-    --color-secondary: #343d5d;
-    --color-case-study-frame: #0c0c17;
-    --color-surface: #0e0e1d;
-    --color-surface-muted: #b23458;
-    --color-divider: #343d5d;
-    --color-text: #C8CDE0;
-    --color-text-secondary: #A9B4D0;
-    --color-text-contrast: #121211;
-    --color-text-muted: #8995B8;
-    --color-icon: #C8CDE0;
-
-    --theme-bg: #131524;
-    --theme-surface: #0e0e1d;
-    --theme-surface-muted: #b23458;
-    --theme-text: #C8CDE0;
-    --theme-text-body: #A9B4D0;
-    --theme-text-muted: #8995B8;
-    --theme-divider: #343d5d;
-    --theme-divider-strong: #2c3786;
-    --theme-frame: #0c0c17;
+    --theme-bg: #0c111d;
+    --theme-surface: #111827;
+    --theme-surface-muted: #182238;
+    --theme-text: #f1f6ff;
+    --theme-text-muted: #9ca8c0;
+    --theme-divider: #273149;
+    --theme-frame: #141a28;
 }
 
 /******** TO DO *********/

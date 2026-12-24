@@ -154,12 +154,3 @@
     -webkit-backdrop-filter: none;
   }
 }
-/* Keep the impact strip aligned with the active portfolio theme. */
-html:is([data-theme="dark"],[data-theme="night"]) .impact-metrics {
-  --impact-text:var(--theme-text);
-  --impact-muted:var(--theme-text-body,var(--color-text-secondary));
-  --impact-bg:var(--theme-surface);
-  --impact-border:var(--theme-divider);
-  --impact-divider:var(--theme-divider);
-  background:var(--impact-bg);
-}

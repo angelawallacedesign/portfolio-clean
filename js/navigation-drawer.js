@@ -1,6 +1,4 @@
 import { createIcon } from "../shared/js/createIcon.js";
-import { initThemeControls } from "../shared/js/theme.js";
-initThemeControls();
 
 const MOBILE_QUERY = "(max-width: 768px)";
 const drawerRoot = document.querySelector("[data-navigation-drawer]");
@@ -118,4 +116,3 @@ if (drawerRoot && trigger) {
     if (!event.matches) closeDrawer({ restoreFocus: false });
   });
 }
-
